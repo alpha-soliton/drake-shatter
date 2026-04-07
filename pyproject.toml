@@ -1,0 +1,26 @@
+[project]
+name = "drake-shatter"
+version = "0.1.0"
+description = "Drop a CoACD-decomposed drake.stl and shatter on contact via Drake Joint.Lock/Unlock"
+readme = "README.md"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+    "drake==1.51.1",
+    "coacd",
+    "numpy",
+    "trimesh",
+    "manifold3d",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "scipy>=1.15.3",
+]
+
+[project.scripts]
+drake-shatter = "drake_shatter.main:main"
+
+[build-system]
+requires = ["uv_build>=0.9.4,<0.10.0"]
+build-backend = "uv_build"
